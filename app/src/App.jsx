@@ -1,54 +1,20 @@
-import { useState, useEffect } from 'react'
-import { useUser, useClerk } from '@clerk/clerk-react'
-import Landing from './components/landing/Landing'
-import Onboarding from './components/onboarding/Onboarding'
-import Login from './components/auth/Login'
-import Dashboard from './components/dashboard/Dashboard'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import LandingPage from './pages/LandingPage'
+import SignupPage from './pages/SignupPage'
+import OnboardingPage from './pages/OnboardingPage'
+import DashboardPage from './pages/DashboardPage'
 
 function App() {
-  const { isSignedIn, user } = useUser()
-  const { signOut } = useClerk()
-  const [step, setStep] = useState('landing')
-
-  useEffect(() => {
-    const onboardingDone = localStorage.getItem('yoltek-onboarding')
-    if (onboardingDone && !isSignedIn) {
-      setStep('login')
-    } else if (onboardingDone && isSignedIn) {
-      setStep('dashboard')
-    }
-  }, [isSignedIn])
-
-  const handleStart = () => {
-    const onboardingDone = localStorage.getItem('yoltek-onboarding')
-    if (onboardingDone) {
-      setStep('login')
-    } else {
-      setStep('onboarding')
-    }
-  }
-
-  const handleOnboardingComplete = () => {
-    setStep('login')
-  }
-
-  const handleLoginSuccess = () => {
-    setStep('dashboard')
-  }
-
-  const handleLogout = () => {
-    signOut()
-    setStep('landing')
-    localStorage.removeItem('yoltek-onboarding')
-  }
-
-  if (step === 'landing') return <Landing onStart={handleStart} />
-  if (step === 'onboarding') return <Onboarding onComplete={handleOnboardingComplete} />
-  if (step === 'login') return <Login onLoginSuccess={handleLoginSuccess} />
-  if (step === 'dashboard' && isSignedIn) return <Dashboard user={user} onLogout={handleLogout} />
-  if (step === 'dashboard' && !isSignedIn) return <Login onLoginSuccess={handleLoginSuccess} />
-
-  return <Landing onStart={handleStart} />
+  return (
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<SignupPage />} />
+      <Route path="/signup" element={<Navigate to="/login" replace />} />
+      <Route path="/onboarding" element={<OnboardingPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
 
 export default App

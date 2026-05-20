@@ -7,6 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    ignores: ['src/lib/estSupabase.jsx', 'src/test.js'],
     files: ['**/*.{js,jsx}'],
     extends: [
       js.configs.recommended,

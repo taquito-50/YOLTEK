@@ -1,18 +1,14 @@
 import { useEffect, useState } from 'react'
-import { supabase } from './lib/supabase'
+import { supabase } from './supabase'
 
 function TestSupabase() {
   const [result, setResult] = useState('Probando...')
   const [tasks, setTasks] = useState([])
 
-  useEffect(() => {
-    testConnection()
-  }, [])
-
-  const testConnection = async () => {
+  async function testConnection() {
     try {
       // Probar insertar una tarea
-      const { data: insertData, error: insertError } = await supabase
+      const { error: insertError } = await supabase
         .from('tasks')
         .insert([{ 
           name: 'Tarea desde prueba', 
@@ -43,6 +39,10 @@ function TestSupabase() {
       setResult('❌ Error: ' + error.message)
     }
   }
+
+  useEffect(() => {
+    testConnection()
+  }, [])
 
   return (
     <div className="p-8">
